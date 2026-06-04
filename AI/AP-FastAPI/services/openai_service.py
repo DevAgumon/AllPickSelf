@@ -1,10 +1,15 @@
 import os
+import json
 from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+def get_client():
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("OPENAI_API_KEY is not configured")
+    return OpenAI(api_key=api_key)
 
 def get_recommendations(categories: list, wishlist: list):
     prompt = f"""
@@ -19,12 +24,11 @@ def get_recommendations(categories: list, wishlist: list):
   "reason": "추천 이유 한 문장"
 }}
 """
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model="gpt-4o-mini",
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"},
         max_tokens=300,
     )
     
-    import json
     return json.loads(response.choices[0].message.content)
