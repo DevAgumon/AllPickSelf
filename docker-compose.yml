@@ -30,7 +30,7 @@ services:
 
   backend:
     build:
-      context: ./Back/AP-Spring
+      context: ./back
     container_name: allpick-backend
     depends_on:
       mysql:

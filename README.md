@@ -21,8 +21,7 @@ AllPickSelf is a personal portfolio continuation of the AllPick team project.
 ```text
 AllPickSelf/
 ├── Front/
-├── Back/
-│   └── AP-Spring/
+├── back/
 ├── AI/
 │   └── AP-FastAPI/
 └── docs/
@@ -33,7 +32,7 @@ AllPickSelf/
 Before running each app, copy the example configuration files and fill only your local values.
 
 ```powershell
-Copy-Item Back/AP-Spring/src/main/resources/application.properties.example Back/AP-Spring/src/main/resources/application.properties
+Copy-Item back/src/main/resources/application.properties.example back/src/main/resources/application.properties
 Copy-Item Front/.env.example Front/.env
 Copy-Item AI/AP-FastAPI/.env.example AI/AP-FastAPI/.env
 ```
@@ -49,7 +48,7 @@ npm run dev
 ### Spring Backend
 
 ```powershell
-cd Back/AP-Spring
+cd back
 ./gradlew.bat bootRun
 ```
 
