@@ -2,6 +2,14 @@
 
 AllPickSelf is a personal portfolio continuation of the AllPick team project.
 
+## Overview
+
+- Service: B2C shopping mall inspired by Kakao Shopping
+- Frontend: React + Vite
+- Backend: Spring Boot
+- AI server: FastAPI recommendation server
+- Goal: continue the team project as a deployable portfolio project
+
 ## Source Projects
 
 - Spring backend: https://github.com/BeanCan0325/AP-Spring
@@ -20,8 +28,36 @@ AllPickSelf/
 └── docs/
 ```
 
+## Local Development
+
+### Frontend
+
+```powershell
+cd Front
+npm install
+npm run dev
+```
+
+### Spring Backend
+
+```powershell
+cd Back/AP-Spring
+./gradlew.bat bootRun
+```
+
+### FastAPI Server
+
+```powershell
+cd AI/AP-FastAPI
+python -m venv .venv
+./.venv/Scripts/Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
 ## Notes
 
 - This repository is intended for portfolio development and deployment practice.
 - Secrets and local environment files must not be committed.
 - Team-project contributions and personal follow-up work should be documented separately.
+- Runtime configuration files such as `application.properties` and `.env` are intentionally excluded.
