@@ -1,0 +1,89 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: allpick-mysql
+    environment:
+      MYSQL_DATABASE: allpick
+      MYSQL_USER: allpick
+      MYSQL_PASSWORD: allpick-local-password
+      MYSQL_ROOT_PASSWORD: allpick-root-password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: allpick-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./Back/AP-Spring
+    container_name: allpick-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/allpick?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: allpick
+      SPRING_DATASOURCE_PASSWORD: allpick-local-password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      JWT_SECRET: local-development-secret-must-be-at-least-32-bytes
+      JWT_EXPIRATION_TIME: 1800000
+      BUSINESS_API_KEY: replace-me
+      COOLSMS_API_KEY: replace-me
+      COOLSMS_API_SECRET: replace-me
+      COOLSMS_SENDER: "01000000000"
+      AWS_ACCESS_KEY: replace-me
+      AWS_SECRET_KEY: replace-me
+      AWS_REGION: ap-northeast-2
+      S3_IMAGE_BUCKET_NAME: allpick-local-images
+    ports:
+      - "8080:8080"
+
+  ai:
+    build:
+      context: ./AI/AP-FastAPI
+    container_name: allpick-ai
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./Front
+      args:
+        VITE_API_URL: http://localhost:8080
+        VITE_FASTAPI_URL: http://localhost:8000
+        VITE_TOSS_CLIENT_KEY: test_ck_replace_me
+        VITE_BUSINESS_API_KEY: replace_me
+        VITE_EMAILJS_SERVICE_ID: replace_me
+        VITE_EMAILJS_TEMPLATE_ID: replace_me
+        VITE_EMAILJS_PUBLIC_KEY: replace_me
+    container_name: allpick-frontend
+    depends_on:
+      - backend
+      - ai
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql-data:

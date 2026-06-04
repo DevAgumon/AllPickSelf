@@ -63,6 +63,23 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
+## Docker Compose
+
+The monorepo includes a local Docker Compose setup for deployment practice.
+
+```powershell
+docker compose up --build
+```
+
+Local service URLs:
+
+- Frontend: http://localhost:3000
+- Spring backend: http://localhost:8080
+- FastAPI server: http://localhost:8000
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
+
+The Compose setup starts MySQL and Redis containers for the backend. Real production secrets should be supplied through deployment environment variables, not committed files.
+
 ## Notes
 
 - This repository is intended for portfolio development and deployment practice.

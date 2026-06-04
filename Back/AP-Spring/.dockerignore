@@ -1,0 +1,7 @@
+.gradle/
+build/
+out/
+*.log
+logs/
+src/main/resources/application.properties
+src/main/resources/application.yml
