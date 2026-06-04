@@ -1,0 +1,36 @@
+:root {
+  --color-primary: #1a6dff;   /* AllPick 파란색 */
+  --color-border: #e5e7eb;
+  --color-text: #1a1a1a;
+  --color-muted: #9ca3af;
+  --color-card: #ffffff;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
