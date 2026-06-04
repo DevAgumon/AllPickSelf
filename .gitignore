@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.*
+!.env.example
+application.yml
+application-*.yml
+application.properties
+application-*.properties
+
+# Build outputs
+dist/
+build/
+target/
+.gradle/
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+logs/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime uploads / temp files
+uploads/
+tmp/
+temp/
