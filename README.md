@@ -30,6 +30,14 @@ AllPickSelf/
 
 ## Local Development
 
+Before running each app, copy the example configuration files and fill only your local values.
+
+```powershell
+Copy-Item Back/AP-Spring/src/main/resources/application.properties.example Back/AP-Spring/src/main/resources/application.properties
+Copy-Item Front/.env.example Front/.env
+Copy-Item AI/AP-FastAPI/.env.example AI/AP-FastAPI/.env
+```
+
 ### Frontend
 
 ```powershell
