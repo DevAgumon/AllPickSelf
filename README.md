@@ -12,9 +12,9 @@ AllPickSelf is a personal portfolio continuation of the AllPick team project.
 
 ## Source Projects
 
-- Spring backend: https://github.com/BeanCan0325/AP-Spring
-- React frontend: https://github.com/BeanCan0325/AP-React
-- FastAPI recommendation server: https://github.com/BeanCan0325/AP-FastAPI
+- Spring backend: https://github.com/s4ngg/AP-Spring
+- React frontend: https://github.com/s4ngg/AP-React
+- FastAPI recommendation server: https://github.com/s4ngg/AP-FastAPI
 
 ## Monorepo Layout
 
